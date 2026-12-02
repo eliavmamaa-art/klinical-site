@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>אבטחת מידע ופרטיות | קליניקל</title>
+  <meta name="description" content="איפה נשמר המידע של המטופלים בקליניקל, מה יוצא לספקים ומתי, איך הוא מוגן, ומה כתוב בהסכם עיבוד המידע. כולל קובץ אחד לבדיקה עם ChatGPT או Claude." />
+  <link rel="canonical" href="https://klinical.co.il/security/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="אבטחת מידע ופרטיות | קליניקל" />
+  <meta property="og:description" content="איפה נשמר המידע של המטופלים, מה יוצא לספקים ומתי, איך הוא מוגן, ומה כתוב בהסכם עיבוד המידע." />
+  <meta property="og:url" content="https://klinical.co.il/security/" />
+  <meta property="og:locale" content="he_IL" />
+  <link rel="icon" type="image/png" href="/logo.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"קליניקל","item":"https://klinical.co.il/"},{"@type":"ListItem","position":2,"name":"אבטחת מידע ופרטיות","item":"https://klinical.co.il/security/"}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"מי יכול לראות את תיקי המטופלים שלי?","acceptedAnswer":{"@type":"Answer","text":"רק אתם. כל מטפל נמצא במרחב נעול משלו, וההפרדה נאכפת בבסיס הנתונים עצמו. המפעיל של קליניקל יכול טכנית להגיע לבסיס הנתונים לצורך תחזוקה ותמיכה, נכנס רק כשיש צורך ובהיקף המזערי, וזה מתועד בהסכם עיבוד המידע."}},{"@type":"Question","name":"האם המידע משמש לאימון בינה מלאכותית?","acceptedAnswer":{"@type":"Answer","text":"לא. המידע לא משמש לאימון מודלים, לא לאנליטיקה על תוכן רפואי, לא לשיווק ולא נמכר, גם לא אחרי התממה. זה כתוב בהסכם עיבוד המידע, וספקי התמלול והבינה המלאכותית עובדים בממשק עסקי שאינו מאמן על תוכן לקוחות."}},{"@type":"Question","name":"צריך לחתום על הסכם עיבוד מידע?","acceptedAnswer":{"@type":"Answer","text":"ההסכם חל על כל מטפל בלי חתימה נפרדת. מי שצריך עותק חתום עם פרטי הקליניקה לתיק או ליועץ, מקבל אותו בבקשה אחת."}},{"@type":"Question","name":"מה קורה למידע אם אני עוזב?","acceptedAnswer":{"@type":"Answer","text":"מורידים בכל רגע קובץ עם כל הרשומות, בלי לפנות אלינו. אחרי סיום, המידע נמחק תוך 30 יום מבקשה או 90 יום מסגירת החשבון, ונשלח אישור מחיקה בכתב."}}]}]}</script>
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="68653728-f6f4-41f7-8f96-9c24e4abcb56"></script>
+  <style>
+    :root{--cream:#FAF7F2;--ink:#1E2A2C;--muted:#5C6B6C;--teal:#12756B;--teal-dark:#0C554E;--teal-soft:#E7F1EF;--accent:#D98C4A;--accent-soft:#FBEFE3;--line:#E8E2D8;--card:#FFFFFF}
+    *{box-sizing:border-box;margin:0;padding:0;min-width:0}
+    html{scroll-padding-top:70px;scroll-behavior:smooth}
+    body{font-family:'Heebo',system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.75;overflow-x:clip}
+    .top{background:#fff;border-bottom:1px solid var(--line)}
+    .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
+    .top .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 24px}
+    .brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+    .mark{width:36px;height:36px;border-radius:10px;background:var(--teal);overflow:hidden}
+    .mark img{width:100%;height:100%;object-fit:cover;display:block}
+    .brand b{font-size:21px;font-weight:800}
+    .back{text-decoration:none;color:var(--teal);font-weight:600;font-size:15px}
+    .hero{padding:52px 0 30px}
+    h1{font-size:clamp(30px,5vw,42px);font-weight:800;letter-spacing:-1px;margin-bottom:14px;line-height:1.2;text-wrap:balance}
+    .lead{color:var(--muted);font-size:19px;max-width:62ch}
+    .upd{color:var(--muted);font-size:14px;margin-top:10px}
+    .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}
+    .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+    .fact b{display:block;font-size:17px;font-weight:700;color:var(--teal-dark);line-height:1.35;margin-bottom:4px}
+    .fact span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+    .toc{position:sticky;top:0;z-index:5;background:rgba(250,247,242,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+    .toc .wrap{display:flex;gap:6px;overflow-x:auto;padding:10px 24px;scrollbar-width:none}
+    .toc a{flex:none;text-decoration:none;color:var(--muted);font-size:14px;font-weight:500;padding:6px 12px;border-radius:999px;white-space:nowrap}
+    .toc a:hover{background:var(--teal-soft);color:var(--teal-dark)}
+    section{padding:44px 0 8px}
+    h2{font-size:clamp(23px,3vw,28px);font-weight:800;letter-spacing:-.5px;margin-bottom:10px;line-height:1.3;text-wrap:balance}
+    h3{font-size:17px;font-weight:700;margin-bottom:6px}
+    p,li{color:#2c3a3c;font-size:16px}
+    p{margin-bottom:12px;max-width:70ch}
+    a{color:var(--teal)}
+    .sub{color:var(--muted);font-size:17px;margin-bottom:20px;max-width:66ch}
+    .map{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,2.15fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card)}
+    .home{background:var(--teal);color:#fff;padding:26px 24px;display:flex;flex-direction:column;gap:12px}
+    .home small{font-size:14px;opacity:.85}
+    .home .big{font-size:25px;font-weight:800;line-height:1.2}
+    .home ul{list-style:none;display:grid;gap:10px}
+    .home li{color:#fff;border-top:1px solid rgba(255,255,255,.28);padding-top:10px;font-size:15px;line-height:1.5}
+    .home li b{display:block;font-size:16px}
+    .ln{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:14px;align-items:start;padding:16px 20px;border-bottom:1px solid var(--line)}
+    .ln:last-child{border-bottom:0}
+    .dot{width:22px;height:22px;border-radius:50%;border:4px solid var(--teal);margin-top:3px}
+    .ln.out .dot{border-color:var(--accent)}
+    .ln h3{margin-bottom:2px}
+    .ln .w{font-size:15px;color:var(--muted);line-height:1.6}
+    .ln .w b{color:var(--ink);font-weight:500}
+    .gate{font-size:13px;font-weight:700;border-radius:999px;padding:5px 12px;white-space:nowrap;align-self:center}
+    .g1{background:var(--teal-soft);color:var(--teal-dark)}
+    .g2{background:var(--accent-soft);color:#9a5a1f}
+    .g3{background:#EEF0F0;color:var(--muted)}
+    .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--muted)}
+    .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--teal);vertical-align:-1px;margin-left:6px}
+    .legend i.o{border-color:var(--accent)}
+    .ai{background:var(--teal-soft);border:1px solid var(--line);border-radius:18px;padding:26px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
+    .steps{list-style:none;display:grid;gap:14px;counter-reset:s;margin-top:14px}
+    .steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;line-height:1.55}
+    .steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--teal);color:#fff;text-decoration:none;padding:10px 22px;border-radius:10px;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit}
+    .btn:hover{background:var(--teal-dark)}
+    .btn.ghost{background:#fff;color:var(--teal-dark);border:1.5px solid var(--line)}
+    .btn:focus-visible,.toc a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+    .prompt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+    .prompt pre{white-space:pre-wrap;font:15px/1.7 'Heebo',sans-serif;color:var(--ink);margin-bottom:14px}
+    .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+    .ok{font-size:14px;color:var(--teal-dark)}
+    .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
+    .card p{font-size:15px;color:var(--muted);margin:0;line-height:1.65}
+    .ico{width:38px;height:38px;border-radius:10px;background:var(--teal-soft);display:grid;place-items:center;margin-bottom:10px}
+    .ico svg{width:20px;height:20px;stroke:var(--teal);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .switch{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;margin-bottom:16px}
+    .tog{width:84px;height:46px;border-radius:999px;background:var(--teal);position:relative}
+    .tog::after{content:"";position:absolute;top:5px;left:5px;width:36px;height:36px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+    .tbl{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:14px}
+    table{border-collapse:collapse;width:100%;font-size:15px}
+    th{text-align:right;font-weight:700;font-size:14px;color:var(--muted);padding:12px 14px;border-bottom:2px solid var(--line);background:#FCFBF8}
+    td{text-align:right;padding:12px 14px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.6}
+    tr:last-child td{border-bottom:0}
+    td:first-child{font-weight:700;white-space:nowrap}
+    .nw{white-space:nowrap}
+    .honest{background:var(--accent-soft);border:1px solid #F0DCC6;border-radius:18px;padding:24px 26px}
+    .honest ul{padding-right:20px;display:grid;gap:8px;margin-top:8px}
+    details{border-bottom:1px solid var(--line);padding:15px 0}
+    summary{cursor:pointer;font-weight:600;font-size:17px;list-style-position:inside}
+    details p{margin:10px 0 0;color:var(--muted)}
+    .docs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .doc{display:flex;gap:14px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;text-decoration:none;color:inherit}
+    a.doc:hover{border-color:var(--teal)}
+    .doc b{display:block;font-size:16px}
+    .doc span{font-size:14px;color:var(--muted);line-height:1.5;display:block}
+    .doc em{font-style:normal;font-size:13px;font-weight:700;border-radius:999px;padding:4px 12px;white-space:nowrap;flex:none}
+    .cta-box{background:var(--teal-soft);border:1px solid var(--line);border-radius:16px;padding:28px 24px;text-align:center;margin:36px 0 10px}
+    .cta-box p{margin:0 auto 16px}
+    .foot{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
+    .foot a{text-decoration:none}
+    .foot-fine{opacity:.75}
+    @media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ai{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:600px){.cards,.docs{grid-template-columns:minmax(0,1fr)}.ln{grid-template-columns:24px minmax(0,1fr);padding:14px 16px}.ln .gate{grid-column:2;justify-self:start}.dot{width:18px;height:18px;border-width:3px}.switch{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:9px 10px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:empty{display:none}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:500;color:var(--muted)}}
+    @media print{.top,.toc,.ai,.cta-box,.noprint{display:none!important}body{background:#fff}section{padding-top:18px;break-inside:auto}.map,.card,.fact,.doc,tr,.switch,.honest{break-inside:avoid}h2{break-after:avoid}.home{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+  </style>
+</head>
+<body>
+  <div class="top"><div class="wrap">
+    <a class="brand" href="/index.html">
+      <div class="mark"><img src="/logo.png" alt="קליניקל" /></div>
+      <b>קליניקל</b>
+    </a>
+    <a class="back" href="/index.html">→ לאתר קליניקל</a>
+  </div></div>
+
+  <header class="hero"><div class="wrap">
+    <h1>אבטחת מידע ופרטיות בקליניקל</h1>
+    <p class="lead">כשאתם מכניסים תיקי מטופלים למערכת, אתם נשארים בעלי המידע והאחראים עליו. כאן מרוכז כל מה שצריך לדעת כדי להחליט בשקט: איפה המידע נשמר, מה יוצא ממנו ולאן, איך הוא מוגן ומה אנחנו מתחייבים בכתב.</p>
+    <div class="upd">עודכן בדצמבר 2026</div>
+    <div class="facts">
+      <div class="fact"><b>נשמר באיחוד האירופי</b><span>בסיס הנתונים, הקבצים והשרתים</span></div>
+      <div class="fact"><b>הקלטה כבויה כברירת מחדל</b><span>מופעלת ידנית, בכל פגישה בנפרד</span></div>
+      <div class="fact"><b>בלי אימון מודלים</b><span>לא אימון, לא שיווק, לא מכירה</span></div>
+      <div class="fact"><b>הסכם לפי תקנה 15</b><span>חל על כל מטפל, עותק חתום לפי בקשה</span></div>
+    </div>
+  </div></header>
+
+  <nav class="toc" aria-label="ניווט בעמוד"><div class="wrap">
+    <a href="#flow">לאן הולך המידע</a>
+    <a href="#check">בדיקה עם בינה מלאכותית</a>
+    <a href="#protect">איך המידע מוגן</a>
+    <a href="#ai">בינה מלאכותית והקלטות</a>
+    <a href="#vendors">ספקי משנה</a>
+    <a href="#dpa">ההסכם</a>
+    <a href="#exit">ייצוא ומחיקה</a>
+    <a href="#honest">מה אין לנו</a>
+    <a href="#faq">שאלות</a>
+    <a href="#docs">מסמכים</a>
+  </div></nav>
+
+  <main>
+  <section id="flow"><div class="wrap">
+    <h2>לאן הולך המידע של המטופלים</h2>
+    <p class="sub">הכל נשמר באירופה. מידע יוצא לספקים מחוץ לאירופה רק בפעולות שמסומנות כאן, ולכל אחת כתוב מה בדיוק נשלח ומי מחליט.</p>
+    <div class="map">
+      <div class="home">
+        <small>התחנה הקבועה</small>
+        <div class="big">האיחוד האירופי</div>
+        <ul>
+          <li><b>Supabase</b>בסיס הנתונים והקבצים, מוצפנים</li>
+          <li><b>Vercel · דבלין</b>השרתים שמריצים את המערכת</li>
+          <li><b>מרחב נעול לכל מטפל</b>ההפרדה נאכפת בבסיס הנתונים עצמו</li>
+        </ul>
+      </div>
+      <div>
+        <div class="ln out"><span class="dot"></span><div><h3>הקלטת פגישה ← Soniox, ארה"ב</h3><div class="w">נשלח <b>קובץ האודיו לתמלול</b>. מיד כשהתמלול נשמר, המערכת מוחקת את ההקלטה והתמלול אצלם.</div></div><span class="gate g1">כבוי עד שמפעילים</span></div>
+        <div class="ln out"><span class="dot"></span><div><h3>סיכום טיפול ← Anthropic, ארה"ב</h3><div class="w">רק אחרי הקלטה: <b>התמלול, שם המטופל, גילו, תקציר השאלון וסיכומים קודמים</b>, כדי שהסיכום יהיה רציף.</div></div><span class="gate g1">רק אחרי הקלטה</span></div>
+        <div class="ln out"><span class="dot"></span><div><h3>סיכום תשאול ← Anthropic, ארה"ב</h3><div class="w">כשממלאים תשאול בפגישה וסוגרים אותו: <b>השאלות והתשובות בלבד</b>, בלי שם המטופל ובלי פרטים מהתיק.</div></div><span class="gate g2">כשממלאים תשאול</span></div>
+        <div class="ln out"><span class="dot"></span><div><h3>חשבונית הוצאה, ייבוא שאלון ← Anthropic, ארה"ב</h3><div class="w">המסמך שאתם מעלים לקריאה. <b>אלה לא מסמכים של מטופלים.</b></div></div><span class="gate g2">כשמעלים מסמך</span></div>
+        <div class="ln"><span class="dot"></span><div><h3>תזכורות ואישורי הגעה ← וואטסאפ, SMS, דוא"ל</h3><div class="w">שם, מועד ונוסח ההודעה. <b>בלי תוכן רפואי.</b></div></div><span class="gate g3">לפי ההגדרות שלכם</span></div>
+        <div class="ln"><span class="dot"></span><div><h3>קבלות ויומן Google</h3><div class="w">רק אם חיברתם חשבון חשבונית ירוקה או יומן Google.</div></div><span class="gate g3">רק אם חיברתם</span></div>
+      </div>
+    </div>
+    <div class="legend"><span><i class="o"></i>יוצא מאירופה</span><span><i></i>נשאר בתוך השירות או בחיבור שבחרתם</span></div>
+  </div></section>
+
+  <section id="check"><div class="wrap">
+    <div class="ai">
+      <div>
+        <h2>בדקו את זה עם הבינה המלאכותית שלכם</h2>
+        <p>ריכזנו את כל מה שבעמוד הזה ואת הסכם עיבוד המידע המלא בקובץ טקסט אחד. מודלים קוראים אותו הרבה יותר טוב מ-PDF בעברית.</p>
+        <ol class="steps">
+          <li><div><b>הורידו את הקובץ</b><div class="row" style="margin-top:8px"><a class="btn" href="/security/klinical-security.md" download data-umami-event="security-md">klinical-security.md</a></div></div></li>
+          <li><div><b>פתחו שיחה חדשה ב-ChatGPT, Claude או Gemini</b> וצרפו אליה את הקובץ.</div></li>
+          <li><div><b>הדביקו את השאלה המוכנה</b>, או שאלו כל דבר שחשוב לכם.</div></li>
+        </ol>
+      </div>
+      <div class="prompt">
+        <pre id="q">אני מטפל/ת ושוקל/ת לעבוד עם מערכת לניהול קליניקה בשם קליניקל. מצורף קובץ עם מדיניות אבטחת המידע שלהם והסכם עיבוד המידע המלא.
+
+בדוק בבקשה:
+1. האם ההסכם עונה על הדרישות של תקנה 15 לתקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017.
+2. איזה מידע על המטופלים שלי יוצא מישראל, לאן, ובאיזה בסיס חוקי.
+3. מה האחריות שנשארת עליי כבעל/ת המאגר.
+4. מה חסר או לא ברור, ומה כדאי לשאול אותם לפני שמתחילים.</pre>
+        <div class="row"><button class="btn" id="copy" type="button" data-umami-event="security-copy-prompt">העתקת השאלה</button><span class="ok" id="ok" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="protect"><div class="wrap">
+    <h2>איך המידע מוגן</h2>
+    <p class="sub">אמצעי ההגנה שפועלים בכל חשבון, בלי הגדרה מיוחדת. אימות דו-שלבי מפעילים בעצמכם בהגדרות.</p>
+    <div class="cards">
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div><h3>הצפנה</h3><p>המידע מוצפן בכל העברה (TLS), והאחסון מוצפן ברמת ספק התשתית.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="8" height="16" rx="2"/><rect x="13" y="4" width="8" height="16" rx="2"/></svg></div><h3>הפרדה בין מטפלים</h3><p>לכל מטפל מרחב נעול. ההפרדה נאכפת בבסיס הנתונים (Row Level Security), ולא רק בקוד.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></div><h3>אימות דו-שלבי</h3><p>באפליקציית אימות בטלפון. נאכף גם בבסיס הנתונים: חיבור שלא השלים את השלב השני לא רואה כלום.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg></div><h3>יומן גישה</h3><p>כל כניסה, פתיחת תיק, מחיקה והורדת נתונים, עם תאריך, משתמש, IP ומכשיר. אתם רואים אותו בהגדרות, אי אפשר לערוך אותו, והוא נשמר 24 חודשים לפחות.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M4 7h16v13H4z"/><path d="M8 7V4h8v3"/></svg></div><h3>קבצים פרטיים</h3><p>מסמכים וקבצים שמורים במאגר פרטי, ונפתחים רק דרך קישור זמני של המטפל עצמו.</p></div>
+      <div class="card"><div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div><h3>כניסה מוגנת</h3><p>כניסה בקישור או קוד חד-פעמי למייל, בחשבון Google, או בסיסמה עם חסימה אוטומטית אחרי ניסיונות כושלים.</p></div>
+    </div>
+  </div></section>
+
+  <section id="ai"><div class="wrap">
+    <h2>בינה מלאכותית והקלטות</h2>
+    <p class="sub">הבינה המלאכותית בקליניקל כותבת סיכומים מהקלטות ומתשאול. היא לא מציעה אבחנות, ואתם מחליטים אם להשתמש בה בכלל.</p>
+    <div class="switch">
+      <div class="tog" aria-hidden="true"></div>
+      <div><h3>מתג שמכבה את הבינה המלאכותית לכל החשבון</h3><p style="margin:0">בהגדרות, תחת אבטחה. כשהוא כבוי אין הקלטה, אין תמלול ואין סיכומים, ושום תוכן טיפולי לא נשלח לספקי תמלול ובינה מלאכותית. כל כיבוי והדלקה נרשמים ביומן הגישה.</p></div>
+    </div>
+    <div class="cards">
+      <div class="card"><h3>הקלטה רק כשאתם מפעילים</h3><p>ההקלטה כבויה כברירת מחדל ומופעלת ידנית בכל פגישה. יידוע המטופל וקבלת הסכמתו הם באחריות המטפל.</p></div>
+      <div class="card"><h3>אודיו נמחק אחרי 14 יום</h3><p>אצל ספק התמלול ההקלטה והתמלול נמחקים מיד. אצלנו קובץ האודיו נמחק אוטומטית אחרי 14 יום. התמלול והסיכום נשמרים בתיק.</p></div>
+      <div class="card"><h3>בלי אימון על התוכן</h3><p>הספקים עובדים בממשק עסקי שאינו מאמן על תוכן לקוחות. המידע לא משמש לשום מטרה מעבר לשירות שלכם.</p></div>
+    </div>
+  </div></section>
+
+  <section id="vendors"><div class="wrap">
+    <h2>ספקי המשנה</h2>
+    <p class="sub">כל ספק קשור אלינו בהסכם בכתב שמחיל עליו עיבוד לפי הוראות בלבד, סודיות, אבטחה, הודעה על אירוע ומחיקה בסיום. על ספק חדש ומהותי מודיעים לכם מראש, ואפשר להתנגד.</p>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>ספק</th><th>תפקיד</th><th>מה מגיע אליו</th><th>מיקום</th></tr></thead>
+      <tbody>
+        <tr><td>Supabase</td><td>בסיס הנתונים והקבצים</td><td>כל המידע, מוצפן</td><td>האיחוד האירופי</td></tr>
+        <tr><td>Vercel</td><td>הרצת המערכת</td><td>הבקשות בזמן השימוש</td><td>דבלין, אירלנד</td></tr>
+        <tr><td>Soniox</td><td>תמלול הקלטות</td><td>קובץ האודיו, רק כשמקליטים</td><td>ארה"ב</td></tr>
+        <tr><td>Anthropic</td><td>סיכומים וקריאת מסמכים</td><td>כמפורט במפה למעלה</td><td>ארה"ב</td></tr>
+        <tr><td>Meta, TextMe</td><td>וואטסאפ ו-SMS</td><td>תזכורות ואישורי הגעה, בלי תוכן רפואי</td><td></td></tr>
+        <tr><td>Brevo, Resend</td><td>דוא"ל</td><td>מיילים למטפל, כולל סיכום יומי עם שמות המטופלים</td><td></td></tr>
+        <tr><td>Sentry</td><td>ניטור תקלות</td><td>פרטי תקלה, מנוקים משמות ומתוכן רפואי</td><td>האיחוד האירופי / ארה"ב</td></tr>
+        <tr><td>חשבונית ירוקה</td><td>הנפקת קבלות</td><td>פרטי הקבלה, רק אם חיברתם</td><td></td></tr>
+        <tr><td>Google</td><td>סנכרון יומן</td><td>פרטי הפגישה, רק אם חיברתם</td><td></td></tr>
+      </tbody>
+    </table></div>
+    <p style="margin-top:16px"><b>ספק התמלול, Soniox:</b> תקן ISO/IEC 27001:2022 (תעודה 123163, בתוקף עד 22.2.2029) ודוח SOC 2 Type II. חתמנו מולם על הסכם עיבוד מידע שכולל את הסעיפים החוזיים התקניים של האיחוד האירופי (SCCs), והתחייבות מפורשת לא לאמן מודלים על המידע ולא לשמור אודיו.</p>
+    <p><b>העברה אל מחוץ לישראל</b> נעשית לפי תקנות הגנת הפרטיות (העברת מידע אל מאגרי מידע שמחוץ לגבולות המדינה), התשס"א-2001, על בסיס התחייבות בכתב של כל ספק. את נוסח ההתחייבויות נמסור לפי בקשה.</p>
+  </div></section>
+
+  <section id="dpa"><div class="wrap">
+    <h2>מה אנחנו מתחייבים בהסכם עיבוד המידע</h2>
+    <p class="sub">ההסכם נכתב לפי תקנה 15 לתקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017, ומשמש גם כהסכם עיבוד לפי סעיף 28 ל-GDPR. הוא מגדיר אתכם כבעלי המאגר, ואותנו כמי שמחזיקים את המידע בשבילכם ופועלים רק לפי ההוראות שלכם. <a href="https://app.klinical.co.il/dpa">לנוסח המלא</a></p>
+    <div class="tbl"><table class="stack">
+      <thead><tr><th>נושא</th><th>ההתחייבות</th></tr></thead>
+      <tbody>
+        <tr><td>שימוש במידע</td><td>רק לצורך השירות. לא מוכרים, לא משכירים, לא משתפים לצרכים מסחריים, ולא משתמשים בו לשיווק או לפיתוח מוצר על בסיס תוכן רפואי</td></tr>
+        <tr><td>אירוע אבטחה</td><td>הודעה ראשונה תוך 24 שעות, ופירוט מלא תוך 72 שעות, וסיוע בדיווח לרשות להגנת הפרטיות</td></tr>
+        <tr><td>סודיות</td><td>חובת סודיות על כל מי שיש לו גישה, גם אחרי סיום ההתקשרות</td></tr>
+        <tr><td>גישה שלנו</td><td>רק למערכות השירות, לצורך תחזוקה ותמיכה שביקשתם, ובהיקף המזערי</td></tr>
+        <tr><td>דיווח שנתי</td><td>פעם בשנה לפחות, ביוזמתנו: אמצעי האבטחה, שינויים בספקים ואירועים אם היו</td></tr>
+        <tr><td>ביקורת</td><td>מידע ומסמכים לבדיקה לפי בקשה, פעם בשנה</td></tr>
+        <tr><td>ספק חדש</td><td>הודעה מראש, וזכות להתנגד ולסיים את ההתקשרות</td></tr>
+        <tr><td>פניות מטופלים</td><td>מטופל שפונה אלינו על המידע שלו מופנה אליכם, ואתם מקבלים על כך הודעה</td></tr>
+      </tbody>
+    </table></div>
+  </div></section>
+
+  <section id="exit"><div class="wrap">
+    <h2>המידע שלכם, גם כשעוזבים</h2>
+    <div class="cards">
+      <div class="card"><h3>ייצוא בכל רגע</h3><p>כפתור בהגדרות מוריד קובץ עם המטופלים, הפגישות, תיעוד הטיפולים והסיכומים, השאלונים, הקבלות והקבצים, בקבצים שנפתחים באקסל. בלי לפנות אלינו.</p></div>
+      <div class="card"><h3>מחיקה מלאה</h3><p>תוך 30 יום מבקשה, או 90 יום מסגירת החשבון, המוקדם מביניהם. בסיום נשלח אליכם אישור מחיקה בכתב. מסמכים חשבונאיים נשמרים כפי שהחוק מחייב.</p></div>
+      <div class="card"><h3>חובת השמירה שלכם</h3><p>חובת שמירת הרשומה הרפואית לפי הדין נשארת אצל המטפל. לכן כדאי להוריד את הקובץ לפני שמבקשים מחיקה.</p></div>
+    </div>
+  </div></section>
+
+  <section id="honest"><div class="wrap">
+    <div class="honest">
+      <h2>מה אין לנו, כדי שתחליטו בעיניים פקוחות</h2>
+      <p style="margin:0">קליניקל נבנתה על ידי מטפל עצמאי, בשביל הקליניקה שלו ובשביל מטפלים כמוהו. היא לא חברה עם מחלקת אבטחה, ולכן חשוב לנו לומר:</p>
+      <ul>
+        <li>לקליניקל עצמה אין תקן ISO 27001 או 27799, ולא נערכה בדיקת חדירה חיצונית. התקנים שמופיעים בעמוד שייכים לספקים.</li>
+        <li>אין הרשאות לפי תפקיד בתוך חשבון. כל חשבון שייך למטפל אחד.</li>
+        <li>סיווג המאגר ורמת האבטחה שהתקנות דורשות ממנו הם באחריות בעל המאגר. נספק לכם כל מידע שתצטרכו לשם כך.</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <section id="faq"><div class="wrap">
+    <h2>שאלות שמטפלים שואלים</h2>
+    <details><summary>מי יכול לראות את תיקי המטופלים שלי?</summary><p>רק אתם. כל מטפל נמצא במרחב נעול משלו, וההפרדה נאכפת בבסיס הנתונים עצמו. עובדי ספקי התשתית לא צופים ברשומות. המפעיל של קליניקל יכול טכנית להגיע לבסיס הנתונים לצורך תחזוקה ותמיכה, נכנס רק כשיש צורך ובהיקף המזערי, ואין עובדים או קבלני משנה עם גישה לרשומות.</p></details>
+    <details><summary>האם המידע משמש לאימון בינה מלאכותית?</summary><p>לא. המידע לא משמש לאימון מודלים, לא לאנליטיקה על תוכן רפואי, לא לשיווק ולא נמכר, גם לא אחרי התממה. זה כתוב בהסכם עיבוד המידע עצמו (סעיפים 3 ו-6), ולא רק במדיניות הפרטיות.</p></details>
+    <details><summary>אני לא מקליט. משהו מהתיק יוצא בכל זאת?</summary><p>אם לא מקליטים ולא ממלאים תשאול, שום תוכן טיפולי לא נשלח לספקי בינה מלאכותית. תזכורות למטופלים כוללות שם ומועד בלבד. מי שרוצה ודאות מלאה מכבה את המתג בהגדרות.</p></details>
+    <details><summary>צריך לחתום על הסכם עיבוד מידע?</summary><p>ההסכם חל על כל מטפל בלי חתימה נפרדת. מי שצריך עותק חתום עם פרטי הקליניקה לתיק או ליועץ, מקבל אותו בבקשה אחת. גם הערות של עורך דין לנוסח מתקבלות בשמחה.</p></details>
+    <details><summary>מה עם ההסכמה של המטופל להקלטה?</summary><p>ההקלטה היא בחירה שלכם בכל פגישה בנפרד, ויידוע המטופל וקבלת הסכמתו מראש באחריותכם. בתיק המטופל אפשר לסמן שהוא נתן הסכמה להקלטה.</p></details>
+    <details><summary>מה קורה למידע אם אני עוזב?</summary><p>מורידים בכל רגע קובץ עם כל הרשומות, בלי לפנות אלינו. אחרי סיום, המידע נמחק תוך 30 יום מבקשה או 90 יום מסגירת החשבון, ונשלח אישור מחיקה בכתב.</p></details>
+    <details><summary>יש לי מטופלים מהאיחוד האירופי</summary><p>ההסכם נועד לשמש גם כהסכם עיבוד לפי סעיף 28 ל-GDPR, והאחסון והשרתים נמצאים באיחוד האירופי.</p></details>
+  </div></section>
+
+  <section id="docs"><div class="wrap">
+    <h2>מסמכים</h2>
+    <div class="docs">
+      <a class="doc" href="https://app.klinical.co.il/dpa"><div><b>הסכם עיבוד מידע</b><span>הנוסח המלא והמעודכן</span></div><em class="g1">לקריאה</em></a>
+      <a class="doc" href="/security/klinical-dpa.pdf" download data-umami-event="security-dpa-pdf"><div><b>ההסכם כ-PDF</b><span>לתיק שלכם או ליועץ</span></div><em class="g1">PDF</em></a>
+      <a class="doc" href="/security/klinical-security.md" download data-umami-event="security-md"><div><b>הכל בקובץ אחד לבינה מלאכותית</b><span>העמוד הזה וההסכם המלא, בטקסט</span></div><em class="g1">MD</em></a>
+      <a class="doc" href="/privacy.html"><div><b>מדיניות הפרטיות</b><span>למטפלים ולמטופלים</span></div><em class="g1">לקריאה</em></a>
+      <div class="doc"><div><b>עותק חתום ומסמכי הספקים</b><span>הסכם חתום עם פרטי הקליניקה שלכם, ההסכם עם Soniox, תעודת ISO 27001 ורשימת ספקי המשנה שלהם. לפי בקשה.</span></div><em class="g2">לפי בקשה</em></div>
+      <button class="doc noprint" type="button" id="print" style="font:inherit;text-align:right;cursor:pointer"><div><b>שמירת העמוד כ-PDF</b><span>להדפסה או לשליחה הלאה</span></div><em class="g1">הדפסה</em></button>
+    </div>
+
+    <div class="cta-box">
+      <p>שאלה שלא מצאתם כאן, או בקשה לעותק חתום? כתבו לנו ונענה בעצמנו.</p>
+      <div class="row" style="justify-content:center">
+        <a class="btn" href="https://wa.me/972526333919?text=%D7%94%D7%99%D7%99%2C%20%D7%99%D7%A9%20%D7%9C%D7%99%20%D7%A9%D7%90%D7%9C%D7%94%20%D7%A2%D7%9C%20%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%94%D7%9E%D7%99%D7%93%D7%A2%20%D7%91%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%9C" target="_blank" rel="noopener" data-umami-event="whatsapp" data-umami-event-page="security">שאלה בוואטסאפ</a>
+        <a class="btn ghost" href="mailto:eliav.mamaa@gmail.com?subject=%D7%90%D7%91%D7%98%D7%97%D7%AA%20%D7%9E%D7%99%D7%93%D7%A2%20%D7%91%D7%A7%D7%9C%D7%99%D7%A0%D7%99%D7%A7%D7%9C">eliav.mamaa@gmail.com</a>
+      </div>
+    </div>
+  </div></section>
+  </main>
+
+  <div class="foot">קליניקל · klinical.co.il · <a href="/index.html">לאתר</a> · <a href="/privacy.html">מדיניות פרטיות</a> · <a href="/terms.html">תנאי שימוש</a><br /><span class="foot-fine">קליניקל · מוצר של מאמא מערכות · מאמא אליהו אליאב · עוסק 302462874</span></div>
+
+  <script>
+  (function(){
+    var q=document.getElementById('q'),ok=document.getElementById('ok');
+    document.getElementById('copy').addEventListener('click',function(){
+      var done=function(){ok.textContent='הועתק. הדביקו בצ׳אט יחד עם הקובץ.'};
+      var sel=function(){var r=document.createRange();r.selectNodeContents(q);var s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='השאלה מסומנת, העתיקו עם Ctrl+C או ⌘C.'};
+      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q.textContent).then(done,sel)}else{sel()}
+    });
+    document.getElementById('print').addEventListener('click',function(){window.print()});
+    {
+      document.querySelectorAll('.stack').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute('data-l',h[i]||'')})})});
+    }
+  })();
+  </script>
+</body>
+</html>
