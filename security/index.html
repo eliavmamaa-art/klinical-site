@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>אבטחת מידע ופרטיות | קליניקל</title>
-  <meta name="description" content="איפה נשמר המידע של המטופלים בקליניקל, מה יוצא לספקים ומתי, איך הוא מוגן, ומה כתוב בהסכם עיבוד המידע. כולל קובץ אחד לבדיקה עם ChatGPT או Claude." />
+  <meta name="description" content="איפה נשמר המידע של המטופלים בקליניקל, מה יוצא לספקים ומתי, איך הוא מוגן, ומה כתוב בהסכם עיבוד המידע." />
   <link rel="canonical" href="https://klinical.co.il/security/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="אבטחת מידע ופרטיות | קליניקל" />
@@ -71,18 +71,11 @@
     .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--muted)}
     .legend i{display:inline-block;width:12px;height:12px;border-radius:50%;border:3px solid var(--teal);vertical-align:-1px;margin-left:6px}
     .legend i.o{border-color:var(--accent)}
-    .ai{background:var(--teal-soft);border:1px solid var(--line);border-radius:18px;padding:26px 26px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:26px;align-items:start}
-    .steps{list-style:none;display:grid;gap:14px;counter-reset:s;margin-top:14px}
-    .steps li{display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;line-height:1.55}
-    .steps li::before{counter-increment:s;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--teal);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
     .btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;background:var(--teal);color:#fff;text-decoration:none;padding:10px 22px;border-radius:10px;font-weight:700;font-size:16px;border:0;cursor:pointer;font-family:inherit}
     .btn:hover{background:var(--teal-dark)}
     .btn.ghost{background:#fff;color:var(--teal-dark);border:1.5px solid var(--line)}
     .btn:focus-visible,.toc a:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
-    .prompt{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px}
-    .prompt pre{white-space:pre-wrap;font:15px/1.7 'Heebo',sans-serif;color:var(--ink);margin-bottom:14px}
     .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-    .ok{font-size:14px;color:var(--teal-dark)}
     .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
     .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px}
     .card p{font-size:15px;color:var(--muted);margin:0;line-height:1.65}
@@ -114,9 +107,9 @@
     .foot{border-top:1px solid var(--line);padding:22px 0;text-align:center;color:var(--muted);font-size:14px;margin-top:40px}
     .foot a{text-decoration:none}
     .foot-fine{opacity:.75}
-    @media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.ai{grid-template-columns:minmax(0,1fr)}.map{grid-template-columns:minmax(0,1fr)}}
+    @media(max-width:860px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.map{grid-template-columns:minmax(0,1fr)}}
     @media(max-width:600px){.cards,.docs{grid-template-columns:minmax(0,1fr)}.ln{grid-template-columns:24px minmax(0,1fr);padding:14px 16px}.ln .gate{grid-column:2;justify-self:start}.dot{width:18px;height:18px;border-width:3px}.switch{grid-template-columns:minmax(0,1fr)}table{font-size:14px}th,td{padding:9px 10px}td:first-child{white-space:normal}.stack thead{display:none}.stack tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td:empty{display:none}.stack td::before{content:attr(data-l);display:block;font-size:12px;font-weight:500;color:var(--muted)}}
-    @media print{.top,.toc,.ai,.cta-box,.noprint{display:none!important}body{background:#fff}section{padding-top:18px;break-inside:auto}.map,.card,.fact,.doc,tr,.switch,.honest{break-inside:avoid}h2{break-after:avoid}.home{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+    @media print{.top,.toc,.cta-box,.noprint{display:none!important}body{background:#fff}section{padding-top:18px;break-inside:auto}.map,.card,.fact,.doc,tr,.switch,.honest{break-inside:avoid}h2{break-after:avoid}.home{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   </style>
 </head>
@@ -143,7 +136,6 @@
 
   <nav class="toc" aria-label="ניווט בעמוד"><div class="wrap">
     <a href="#flow">לאן הולך המידע</a>
-    <a href="#check">בדיקה עם בינה מלאכותית</a>
     <a href="#protect">איך המידע מוגן</a>
     <a href="#ai">בינה מלאכותית והקלטות</a>
     <a href="#vendors">ספקי משנה</a>
@@ -178,30 +170,6 @@
       </div>
     </div>
     <div class="legend"><span><i class="o"></i>יוצא מאירופה</span><span><i></i>נשאר בתוך השירות או בחיבור שבחרתם</span></div>
-  </div></section>
-
-  <section id="check"><div class="wrap">
-    <div class="ai">
-      <div>
-        <h2>בדקו את זה עם הבינה המלאכותית שלכם</h2>
-        <p>ריכזנו את כל מה שבעמוד הזה ואת הסכם עיבוד המידע המלא בקובץ טקסט אחד. מודלים קוראים אותו הרבה יותר טוב מ-PDF בעברית.</p>
-        <ol class="steps">
-          <li><div><b>הורידו את הקובץ</b><div class="row" style="margin-top:8px"><a class="btn" href="/security/klinical-security.md" download data-umami-event="security-md">klinical-security.md</a></div></div></li>
-          <li><div><b>פתחו שיחה חדשה ב-ChatGPT, Claude או Gemini</b> וצרפו אליה את הקובץ.</div></li>
-          <li><div><b>הדביקו את השאלה המוכנה</b>, או שאלו כל דבר שחשוב לכם.</div></li>
-        </ol>
-      </div>
-      <div class="prompt">
-        <pre id="q">אני מטפל/ת ושוקל/ת לעבוד עם מערכת לניהול קליניקה בשם קליניקל. מצורף קובץ עם מדיניות אבטחת המידע שלהם והסכם עיבוד המידע המלא.
-
-בדוק בבקשה:
-1. האם ההסכם עונה על הדרישות של תקנה 15 לתקנות הגנת הפרטיות (אבטחת מידע), התשע"ז-2017.
-2. איזה מידע על המטופלים שלי יוצא מישראל, לאן, ובאיזה בסיס חוקי.
-3. מה האחריות שנשארת עליי כבעל/ת המאגר.
-4. מה חסר או לא ברור, ומה כדאי לשאול אותם לפני שמתחילים.</pre>
-        <div class="row"><button class="btn" id="copy" type="button" data-umami-event="security-copy-prompt">העתקת השאלה</button><span class="ok" id="ok" aria-live="polite"></span></div>
-      </div>
-    </div>
   </div></section>
 
   <section id="protect"><div class="wrap">
@@ -307,7 +275,6 @@
     <div class="docs">
       <a class="doc" href="https://app.klinical.co.il/dpa"><div><b>הסכם עיבוד מידע</b><span>הנוסח המלא והמעודכן</span></div><em class="g1">לקריאה</em></a>
       <a class="doc" href="/security/klinical-dpa.pdf" download data-umami-event="security-dpa-pdf"><div><b>ההסכם כ-PDF</b><span>לתיק שלכם או ליועץ</span></div><em class="g1">PDF</em></a>
-      <a class="doc" href="/security/klinical-security.md" download data-umami-event="security-md"><div><b>הכל בקובץ אחד לבינה מלאכותית</b><span>העמוד הזה וההסכם המלא, בטקסט</span></div><em class="g1">MD</em></a>
       <a class="doc" href="/privacy.html"><div><b>מדיניות הפרטיות</b><span>למטפלים ולמטופלים</span></div><em class="g1">לקריאה</em></a>
       <div class="doc"><div><b>עותק חתום ומסמכי הספקים</b><span>הסכם חתום עם פרטי הקליניקה שלכם, ההסכם עם Soniox, תעודת ISO 27001 ורשימת ספקי המשנה שלהם. לפי בקשה.</span></div><em class="g2">לפי בקשה</em></div>
       <button class="doc noprint" type="button" id="print" style="font:inherit;text-align:right;cursor:pointer"><div><b>שמירת העמוד כ-PDF</b><span>להדפסה או לשליחה הלאה</span></div><em class="g1">הדפסה</em></button>
@@ -327,12 +294,6 @@
 
   <script>
   (function(){
-    var q=document.getElementById('q'),ok=document.getElementById('ok');
-    document.getElementById('copy').addEventListener('click',function(){
-      var done=function(){ok.textContent='הועתק. הדביקו בצ׳אט יחד עם הקובץ.'};
-      var sel=function(){var r=document.createRange();r.selectNodeContents(q);var s=getSelection();s.removeAllRanges();s.addRange(r);ok.textContent='השאלה מסומנת, העתיקו עם Ctrl+C או ⌘C.'};
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(q.textContent).then(done,sel)}else{sel()}
-    });
     document.getElementById('print').addEventListener('click',function(){window.print()});
     {
       document.querySelectorAll('.stack').forEach(function(t){var h=[].map.call(t.querySelectorAll('thead th'),function(x){return x.textContent});t.querySelectorAll('tbody tr').forEach(function(r){[].forEach.call(r.children,function(c,i){c.setAttribute('data-l',h[i]||'')})})});
